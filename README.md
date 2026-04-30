@@ -1,36 +1,158 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bookmarks API
+
+A minimalistic bookmarks API built with Next.js, featuring JWT authentication and JSON file-based storage.
+
+## Features
+
+- **User Authentication**
+  - Register new users
+  - Login with JWT tokens
+  - Logout functionality
+
+- **Bookmarks CRUD**
+  - Create, read, update, and delete bookmarks
+  - Protected endpoints with JWT authentication
+  - Pagination support for large bookmark collections
+
+- **Data Storage**
+  - JSON file-based storage (no database required)
+  - User isolation (each user has their own bookmarks)
+
+- **API Documentation**
+  - Home page with complete API endpoint documentation
+  - Sample data preloaded for testing
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+ 
+- npm or yarn
+
+### Installation
+
+```bash
+npm install
+```
+
+### Running the Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser to view the API documentation.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Initialize Sample Data
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+To load sample users and bookmarks for testing:
 
-## Learn More
+```bash
+curl http://localhost:3000/api/init
+```
 
-To learn more about Next.js, take a look at the following resources:
+This creates:
+- Two test users: `user1@example.com` and `user2@example.com`
+- Both with password: `password123`
+- 15 sample bookmarks for user1
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## API Endpoints
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Authentication
 
-## Deploy on Vercel
+- `POST /api/auth/register` - Register a new user
+- `POST /api/auth/login` - Login and get JWT token
+- `POST /api/auth/logout` - Logout (remove token on client)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Bookmarks (Protected)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+All bookmark endpoints require `Authorization: Bearer <token>` header
+
+- `GET /api/bookmarks` - List user's bookmarks (with pagination)
+- `POST /api/bookmarks` - Create a new bookmark
+- `GET /api/bookmarks/:id` - Get a specific bookmark
+- `PUT /api/bookmarks/:id` - Update a bookmark
+- `DELETE /api/bookmarks/:id` - Delete a bookmark
+
+## Example Usage
+
+### Register
+
+```bash
+curl -X POST http://localhost:3000/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"email":"user@example.com","password":"mypassword"}'
+```
+
+### Login
+
+```bash
+curl -X POST http://localhost:3000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"user@example.com","password":"mypassword"}'
+```
+
+### Create Bookmark
+
+```bash
+curl -X POST http://localhost:3000/api/bookmarks \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer <your_token>" \
+  -d '{"url":"https://example.com","description":"My bookmark"}'
+```
+
+### Get Bookmarks with Pagination
+
+```bash
+curl http://localhost:3000/api/bookmarks?page=1&pageSize=10 \
+  -H "Authorization: Bearer <your_token>"
+```
+
+## Project Structure
+
+```
+├── app/
+│   ├── api/
+│   │   ├── auth/
+│   │   │   ├── register/route.ts
+│   │   │   ├── login/route.ts
+│   │   │   └── logout/route.ts
+│   │   ├── bookmarks/
+│   │   │   ├── route.ts
+│   │   │   └── [id]/route.ts
+│   │   └── init/route.ts
+│   └── page.tsx
+├── lib/
+│   ├── db.ts           # JSON file storage
+│   ├── auth.ts         # Authentication utilities
+│   └── seed.ts         # Sample data generation
+├── data/
+│   ├── users.json
+│   └── bookmarks.json
+└── package.json
+```
+
+## Building and Deployment
+
+### Build for Production
+
+```bash
+npm run build
+npm start
+```
+
+### Environment Variables
+
+Create a `.env.local` file:
+
+```
+JWT_SECRET=your-secret-key-change-this-in-production
+```
+
+## Notes
+
+- Passwords are hashed using bcrypt
+- JWTs expire after 24 hours
+- All user data is stored in JSON files in the `data/` directory
+- Pagination defaults to 10 items per page
+- User emails must be unique during registration

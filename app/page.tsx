@@ -1,65 +1,149 @@
-import Image from "next/image";
+'use client';
 
 export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+    return (
+        <main style={{ maxWidth: '1000px', margin: '0 auto', padding: '20px', fontFamily: 'sans-serif', color: '#e6e6e6', backgroundColor: '#0b0b0b', minHeight: '100vh' }}>
+            <h1 style={{ color: '#ffffff' }}>Bookmarks API Documentation</h1>
+            <p style={{ color: '#dcdcdc' }}>A minimalistic bookmarks API with JWT authentication and JSON file storage.</p>
+
+            <section style={{ marginTop: '30px' }}>
+                <h2 style={{ color: '#ffffff' }}>Authentication Endpoints</h2>
+
+                <div style={{ marginBottom: '20px', padding: '15px', backgroundColor: '#1e1e1e', borderRadius: '5px' }}>
+                    <h3 style={{ color: '#ffffff' }}>POST /api/auth/register</h3>
+                    <p style={{ color: '#dcdcdc' }}><strong>Description:</strong> Register a new user</p>
+                    <p style={{ color: '#dcdcdc' }}><strong>Request Body:</strong></p>
+                    <pre style={{ backgroundColor: '#222', color: '#e6e6e6', padding: '10px', borderRadius: '4px' }}>{`{
+  "email": "user@example.com",
+  "password": "securepassword"
+}`}</pre>
+                    <p style={{ color: '#dcdcdc' }}><strong>Response (201):</strong></p>
+                    <pre style={{ backgroundColor: '#222', color: '#e6e6e6', padding: '10px', borderRadius: '4px' }}>{`{
+  "message": "User registered successfully",
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+}`}</pre>
+                </div>
+
+                <div style={{ marginBottom: '20px', padding: '15px', backgroundColor: '#1e1e1e', borderRadius: '5px' }}>
+                    <h3 style={{ color: '#ffffff' }}>POST /api/auth/login</h3>
+                    <p style={{ color: '#dcdcdc' }}><strong>Description:</strong> Login user and get JWT token</p>
+                    <p style={{ color: '#dcdcdc' }}><strong>Request Body:</strong></p>
+                    <pre style={{ backgroundColor: '#222', color: '#e6e6e6', padding: '10px', borderRadius: '4px' }}>{`{
+  "email": "user@example.com",
+  "password": "securepassword"
+}`}</pre>
+                    <p style={{ color: '#dcdcdc' }}><strong>Response (200):</strong></p>
+                    <pre style={{ backgroundColor: '#222', color: '#e6e6e6', padding: '10px', borderRadius: '4px' }}>{`{
+  "message": "Login successful",
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+}`}</pre>
+                </div>
+
+                <div style={{ marginBottom: '20px', padding: '15px', backgroundColor: '#1e1e1e', borderRadius: '5px' }}>
+                    <h3 style={{ color: '#ffffff' }}>POST /api/auth/logout</h3>
+                    <p style={{ color: '#dcdcdc' }}><strong>Description:</strong> Logout user (client should remove token)</p>
+                    <p style={{ color: '#dcdcdc' }}><strong>Response (200):</strong></p>
+                    <pre style={{ backgroundColor: '#222', color: '#e6e6e6', padding: '10px', borderRadius: '4px' }}>{`{
+  "message": "Logout successful"
+}`}</pre>
+                </div>
+            </section>
+
+            <section style={{ marginTop: '30px' }}>
+                <h2 style={{ color: '#ffffff' }}>Bookmarks Endpoints (Protected - Require JWT)</h2>
+                <p style={{ color: '#dcdcdc' }}><strong>Authorization Header:</strong> <code style={{ color: '#ffffff' }}>Authorization: Bearer &lt;token&gt;</code></p>
+
+                <div style={{ marginBottom: '20px', padding: '15px', backgroundColor: '#1e1e1e', borderRadius: '5px' }}>
+                    <h3 style={{ color: '#ffffff' }}>GET /api/bookmarks</h3>
+                    <p style={{ color: '#dcdcdc' }}><strong>Description:</strong> Get user's bookmarks with pagination</p>
+                    <p style={{ color: '#dcdcdc' }}><strong>Query Parameters:</strong></p>
+                    <ul>
+                        <li style={{ color: '#dcdcdc' }}><code style={{ color: '#ffffff' }}>page</code> (optional, default: 1)</li>
+                        <li style={{ color: '#dcdcdc' }}><code style={{ color: '#ffffff' }}>pageSize</code> (optional, default: 10)</li>
+                    </ul>
+                    <p style={{ color: '#dcdcdc' }}><strong>Response (200):</strong></p>
+                    <pre style={{ backgroundColor: '#222', color: '#e6e6e6', padding: '10px', borderRadius: '4px' }}>{`{
+  "bookmarks": [
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "userId": "user-id",
+      "url": "https://example.com",
+      "description": "An example bookmark",
+      "dateCreated": "2024-04-30T10:00:00.000Z"
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "pageSize": 10,
+    "total": 25,
+    "pages": 3
+  }
+}`}</pre>
+                </div>
+
+                <div style={{ marginBottom: '20px', padding: '15px', backgroundColor: '#1e1e1e', borderRadius: '5px' }}>
+                    <h3 style={{ color: '#ffffff' }}>POST /api/bookmarks</h3>
+                    <p style={{ color: '#dcdcdc' }}><strong>Description:</strong> Create a new bookmark</p>
+                    <p style={{ color: '#dcdcdc' }}><strong>Request Body:</strong></p>
+                    <pre style={{ backgroundColor: '#222', color: '#e6e6e6', padding: '10px', borderRadius: '4px' }}>{`{
+  "url": "https://example.com",
+  "description": "Optional description"
+}`}</pre>
+                    <p style={{ color: '#dcdcdc' }}><strong>Response (201):</strong></p>
+                    <pre style={{ backgroundColor: '#222', color: '#e6e6e6', padding: '10px', borderRadius: '4px' }}>{`{
+  "id": "550e8400-e29b-41d4-a716-446655440000",
+  "userId": "user-id",
+  "url": "https://example.com",
+  "description": "Optional description",
+  "dateCreated": "2024-04-30T10:00:00.000Z"
+}`}</pre>
+                </div>
+
+                <div style={{ marginBottom: '20px', padding: '15px', backgroundColor: '#1e1e1e', borderRadius: '5px' }}>
+                    <h3 style={{ color: '#ffffff' }}>GET /api/bookmarks/:id</h3>
+                    <p style={{ color: '#dcdcdc' }}><strong>Description:</strong> Get a specific bookmark</p>
+                    <p style={{ color: '#dcdcdc' }}><strong>Response (200):</strong></p>
+                    <pre style={{ backgroundColor: '#222', color: '#e6e6e6', padding: '10px', borderRadius: '4px' }}>{`{
+  "id": "550e8400-e29b-41d4-a716-446655440000",
+  "userId": "user-id",
+  "url": "https://example.com",
+  "description": "Optional description",
+  "dateCreated": "2024-04-30T10:00:00.000Z"
+}`}</pre>
+                </div>
+
+                <div style={{ marginBottom: '20px', padding: '15px', backgroundColor: '#1e1e1e', borderRadius: '5px' }}>
+                    <h3 style={{ color: '#ffffff' }}>PUT /api/bookmarks/:id</h3>
+                    <p style={{ color: '#dcdcdc' }}><strong>Description:</strong> Update a bookmark</p>
+                    <p style={{ color: '#dcdcdc' }}><strong>Request Body:</strong></p>
+                    <pre style={{ backgroundColor: '#222', color: '#e6e6e6', padding: '10px', borderRadius: '4px' }}>{`{
+  "url": "https://updated.com",
+  "description": "Updated description"
+}`}</pre>
+                    <p style={{ color: '#dcdcdc' }}><strong>Response (200):</strong></p>
+                    <pre style={{ backgroundColor: '#222', color: '#e6e6e6', padding: '10px', borderRadius: '4px' }}>{`{
+  "id": "550e8400-e29b-41d4-a716-446655440000",
+  "userId": "user-id",
+  "url": "https://updated.com",
+  "description": "Updated description",
+  "dateCreated": "2024-04-30T10:00:00.000Z"
+}`}</pre>
+                </div>
+
+                <div style={{ marginBottom: '20px', padding: '15px', backgroundColor: '#1e1e1e', borderRadius: '5px' }}>
+                    <h3 style={{ color: '#ffffff' }}>DELETE /api/bookmarks/:id</h3>
+                    <p style={{ color: '#dcdcdc' }}><strong>Description:</strong> Delete a bookmark</p>
+                    <p style={{ color: '#dcdcdc' }}><strong>Response (200):</strong></p>
+                    <pre style={{ backgroundColor: '#222', color: '#e6e6e6', padding: '10px', borderRadius: '4px' }}>{`{
+  "message": "Bookmark deleted successfully"
+}`}</pre>
+                </div>
+            </section>
+
+            <section style={{ marginTop: '30px', padding: '15px', backgroundColor: '#12321a', borderRadius: '5px' }}>
+                <h2 style={{ color: '#ffffff' }}>Sample Data</h2>
+                <p style={{ color: '#dcdcdc' }}>On first startup, sample bookmarks are automatically loaded for testing purposes.</p>
+            </section>
+        </main>
+    );
 }
