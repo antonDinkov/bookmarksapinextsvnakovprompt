@@ -29,7 +29,11 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const token = generateToken({ userId: user.id, email: user.email });
+    const token = generateToken({ 
+      userId: user.id, 
+      email: user.email,
+      isAdmin: user.isAdmin || false
+    });
 
     return NextResponse.json(
       { message: 'Login successful', token },

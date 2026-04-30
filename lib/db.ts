@@ -9,6 +9,7 @@ interface User {
   id: string;
   email: string;
   password: string;
+  isAdmin?: boolean;
 }
 
 interface Bookmark {
@@ -113,6 +114,68 @@ export function deleteBookmark(id: string, userId: string): boolean {
   );
   const deleted = bookmarks.length < getBookmarks().length;
   if (deleted) {
+    saveBookmarks(bookmarks);
+  }
+  return deleted;
+}
+
+// Admin functions
+export function getAllBookmarks(
+  page: number = 1,
+  pageSize: number = 10
+): { bookmarks: Bookmark[]; total: number } {
+  const allBookmarks = getBookmarks();
+  const total = allBookmarks.length;
+  const startIdx = (page - 1) * pageSize;
+  const endIdx = startIdx + pageSize;
+  const bookmarks = allBookmarks.slice(startIdx, endIdx);
+  return { bookmarks, total };
+}
+
+export function getBookmarkByIdAdmin(id: string): Bookmark | undefined {
+  return getBookmarks().find((b) => b.id === id);
+}
+
+export function addBookmarkAdmin(bookmark: Bookmark): void {
+  const bookmarks = getBookmarks();
+  bookmarks.push(bookmark);
+  saveBookmarks(bookmarks);
+}
+
+export function updateBookmarkAdmin(updatedBookmark: Bookmark): boolean {
+  const bookmarks = getBookmarks();
+  const index = bookmarks.findIndex((b) => b.id === updatedBookmark.id);
+  if (index === -1) return false;
+  bookmarks[index] = updatedBookmark;
+  saveBookmarks(bookmarks);
+  return true;
+}
+
+export function deleteBookmarkAdmin(id: string): boolean {
+  const bookmarks = getBookmarks().filter((b) => b.id !== id);
+  const deleted = bookmarks.length < getBookmarks().length;
+  if (deleted) {
+    saveBookmarks(bookmarks);
+  }
+  return deleted;
+}
+
+export function updateUser(updatedUser: User): boolean {
+  const users = getUsers();
+  const index = users.findIndex((u) => u.id === updatedUser.id);
+  if (index === -1) return false;
+  users[index] = updatedUser;
+  saveUsers(users);
+  return true;
+}
+
+export function deleteUser(id: string): boolean {
+  const users = getUsers().filter((u) => u.id !== id);
+  const deleted = users.length < getUsers().length;
+  if (deleted) {
+    saveUsers(users);
+    // Also delete user's bookmarks
+    const bookmarks = getBookmarks().filter((b) => b.userId !== id);
     saveBookmarks(bookmarks);
   }
   return deleted;

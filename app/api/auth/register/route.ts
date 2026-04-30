@@ -35,7 +35,11 @@ export async function POST(req: NextRequest) {
     users.push(newUser);
     saveUsers(users);
 
-    const token = generateToken({ userId: newUser.id, email: newUser.email });
+    const token = generateToken({ 
+      userId: newUser.id, 
+      email: newUser.email,
+      isAdmin: false
+    });
 
     return NextResponse.json(
       { message: 'User registered successfully', token },
